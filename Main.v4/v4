@@ -1,0 +1,37 @@
+
+
+# print("Checking Board for O")
+# print(check_win("O"))
+
+
+
+from game import TicTacToeGame
+
+
+def main():
+  game = TicTacToeGame()
+  print("TIC-TAC-TOE!")
+  mark = "X"
+  while True: 
+    print("input next move in col, row (Ex: 1,0)")
+    print("Type you input")
+    player_input = input()
+    row, col = player_input.split(",")
+    row = int(row.strip())
+    col = int(col.strip())
+    game.print_board()
+    if game.position_is_valid(row, col):
+      game.board[row][col] = mark
+      print()
+      game.print_board()
+      print()
+    else:
+      print("You can't go there :( - try again")
+      
+    if game.check_win(mark):
+        print(f"Player {mark} wins!!!")
+        break 
+
+    mark = "0" if mark == "X" else "X"
+# Run the game. . . 
+main()
